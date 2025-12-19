@@ -25,6 +25,25 @@ npx playwright test sauce-demo.spec.ts --headed
 npx playwright test sauce-demo.spec.ts -g "Step 1"
 ```
 
+### Docker Setup
+```bash
+# Run tests in Docker container
+docker-compose up
+
+# Or manually build and run
+docker build -t saucelab-tests:latest .
+docker run -v $(pwd)/test-results:/app/test-results saucelab-tests:latest
+```
+
+### Jenkins Integration
+- Configure a new **Pipeline** job in Jenkins
+- Point to repo with the `Jenkinsfile`
+- Pipeline automatically:
+  - Builds Docker image
+  - Runs tests in container
+  - Publishes JUnit & HTML reports
+  - Cleans up resources
+
 ---
 
 ## Test Coverage

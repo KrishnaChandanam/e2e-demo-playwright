@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  playwright-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: saucelab-tests
+    environment:
+      - CI=true
+      - PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+    volumes:
+      - ./test-results:/app/test-results
+    networks:
+      - test-network
+    healthcheck:
+      test: ["CMD", "test", "-d", "/app/test-results"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  test-network:
+    driver: bridge
