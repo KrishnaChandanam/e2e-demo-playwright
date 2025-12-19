@@ -48,16 +48,10 @@ pipeline {
                 script {
                     echo "Publishing test results"
                     // Publish JUnit results
-                    junit testResults: '${TEST_RESULTS_DIR}/**/*.xml', 
-                          allowEmptyResults: true,
-                          testDataPublishers: [[$class: 'AttachmentPublisher']]
+                    junit testResults: 'test-results/**/*.xml', 
+                          allowEmptyResults: true
                     
-                    // Archive HTML report
-                    publishHTML([
-                        reportDir: '${TEST_RESULTS_DIR}/playwright-report',
-                        reportFiles: 'index.html',
-                        reportName: 'Playwright Test Report'
-                    ])
+                    echo "Test results published successfully"
                 }
             }
         }
