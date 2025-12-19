@@ -36,6 +36,15 @@ docker run -v $(pwd)/test-results:/app/test-results saucelab-tests:latest
 ```
 
 ### Jenkins Integration
+
+**Prerequisites:**
+- Jenkins installed and running
+- Docker installed and accessible to Jenkins agent
+  - On macOS: Install [Docker Desktop](https://docs.docker.com/desktop/install/mac-install/) and start it
+  - Verify with: `docker --version`
+- Jenkins user has Docker permissions (add to docker group if needed)
+
+**Setup:**
 - Configure a new **Pipeline** job in Jenkins
 - Point to repo with the `Jenkinsfile`
 - Pipeline automatically:
@@ -43,6 +52,11 @@ docker run -v $(pwd)/test-results:/app/test-results saucelab-tests:latest
   - Runs tests in container
   - Publishes JUnit & HTML reports
   - Cleans up resources
+
+**Build Parameters:**
+- `DOCKER_REGISTRY` - Docker registry (default: `docker.io`)
+- `IMAGE_NAME` - Image name (default: `saucelab-tests`)
+- `IMAGE_TAG` - Image tag (default: `latest`)
 
 ---
 

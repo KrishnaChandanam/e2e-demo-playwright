@@ -10,6 +10,7 @@ pipeline {
     environment {
         DOCKER_IMAGE = "${params.DOCKER_REGISTRY}/${params.IMAGE_NAME}:${params.IMAGE_TAG}"
         TEST_RESULTS_DIR = 'test-results'
+        PATH = "/usr/local/bin:${env.PATH}"
     }
 
     stages {
